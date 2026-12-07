@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Products | Desi Vibes</title>
+<meta name="description" content="Desi Vibes: handcrafted paper cutwork and fabric art.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800&family=Young+Serif&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="products">
+<a class="skip" href="#main">Skip to content</a>
+
+<header id="site-header" class="site-header"></header>
+
+<main id="main">
+
+<section class="wrap page-head">
+  <h1>Products</h1>
+ 
+  <!-- Category filter: -->
+  <div class="filters" role="group" aria-label="Filter products by category">
+    <button class="chip" data-filter="earrings" aria-pressed="true">Earrings</button>
+    <button class="chip" data-filter="joodas" aria-pressed="false">Joodas</button>
+    <button class="chip" data-filter="chocolate-boxes" aria-pressed="false">Chocolate boxes</button>
+    <button class="chip" data-filter="art-work" aria-pressed="false">Art work</button>
+  </div>
+
+  <!-- Small cards are built by js/products.js -->
+  <div class="grid" id="product-grid"></div>
+</section>
+
+</main>
+
+<footer id="site-footer" class="site-footer"></footer>
+
+<script src="js/config.js"></script>
+<script src="js/products.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

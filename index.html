@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Home | Desi Vibes</title>
+<meta name="description" content="Desi Vibes: handcrafted paper cutwork and fabric art.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800&family=Young+Serif&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="home">
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- Header: menu and logo are filled in by js/main.js so every page matches -->
+<header id="site-header" class="site-header"></header>
+
+<main id="main">
+
+<!-- Hero: grid areas "copy" and "photo" (see css/style.css) -->
+<section class="wrap hero">
+  <div class="hero-copy">
+    <h1>Desi Vibes</h1>
+    <p class="tag">paper cutwork | fabric art</p>
+    <p>Handcrafted paper cutwork frames and fabric art. Browse the products and message us on WhatsApp to enquire.</p>
+    <div class="btn-row">
+      <a class="btn" href="products.html">See the products</a>
+      <a class="btn btn-ghost js-wa" href="#" data-msg="Hello Desi Vibes! I’d like to know more about your products.">Message us on WhatsApp</a>
+    </div>
+  </div>
+  <img class="hero-photo" src="images/hero.jpg" alt="Handcrafted Desi Vibes work" width="800" height="600" data-ph="Photo placeholder: replace images/hero.jpg">
+</section>
+
+<!-- What we make: cards are built by js/main.js from js/products.js -->
+<section class="section band">
+  <div class="wrap">
+    <h2>What we make</h2>
+    <div class="grid" id="home-products"></div>
+  </div>
+</section>
+
+<!-- About teaser: grid areas "intro" and "photo" (see css/style.css) -->
+<section class="section">
+  <div class="wrap teaser">
+    <div class="teaser-intro">
+      <h2>About Desi Vibes</h2>
+      <p>Desi Vibes began in 2019 with craft kits and chocolate boxes, and today offers handcrafted Joodas, designer Chocolate Boxes, art work and paintings, all made by hand with love.</p>
+      <a class="link" href="about.html">Read more about us</a>
+    </div>
+  </div>
+</section>
+
+<!-- Call to action: sends visitors to WhatsApp -->
+<section class="section cta">
+  <div class="wrap">
+    <h2>Like something you see?</h2>
+    <p>Send us a message on WhatsApp and we will get back to you.</p>
+    <a class="btn js-wa" href="#" data-msg="Hello Desi Vibes! I’d like to place an enquiry.">Chat on WhatsApp</a>
+  </div>
+</section>
+
+</main>
+
+<!-- Footer: filled in by js/main.js -->
+<footer id="site-footer" class="site-footer"></footer>
+
+<!-- Script order matters: -->
+<script src="js/config.js"></script>
+<script src="js/products.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

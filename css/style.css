@@ -1,0 +1,271 @@
+/* Desi Vibes: cut paper and stitch. Palette taken from the brief (logo colours). */
+:root{--plum:#7A0A5E;--orange:#FF7A1A;--magenta:#D6086A;--gold:#FFDD57;--cream:#FFF6EA;--cream-2:#FBE9D2;
+  --head:"Young Serif",Georgia,serif;--body:"Nunito",system-ui,sans-serif;
+  --arch:50% 50% 14px 14px / 42% 42% 14px 14px;
+  --logo-size:120px;        /* square logo: change this one number to resize it */
+  --logo-size-sm:80px}      /* square logo on phones */
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--cream);color:var(--plum);font:1.05rem/1.65 var(--body)}
+img{max-width:100%;display:block}
+h1,h2,h3{font-family:var(--head);font-weight:400;line-height:1.15;margin:0 0 .5em}
+h1{font-size:clamp(2.3rem,6vw,3.8rem)}h2{font-size:clamp(1.6rem,4vw,2.3rem)}h3{font-size:1.3rem}
+p{margin:0 0 1em;max-width:62ch}
+a{color:var(--plum)}a:hover{color:var(--magenta)}
+:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
+[hidden]{display:none!important}
+.wrap{width:min(1100px,92%);margin-inline:auto}
+.skip{position:absolute;left:-999px}.skip:focus{left:8px;top:8px;background:var(--gold);padding:.5em 1em;z-index:99}
+.is-hidden{display:none!important}
+.tbf{background:var(--gold);padding:0 .35em;border-radius:3px;font-size:.95em}
+
+/* STITCH: running-stitch underline under headings */
+main h2::after,.page-head h1::after{content:"";display:block;width:84px;margin-top:.45rem;border-top:3px dashed var(--orange)}
+.cta h2::after{margin-inline:auto}
+
+/* Header (flexbox): plum bar, with the logo on a cream paper tab hanging below it */
+.site-header{background:var(--plum);border-bottom:4px dashed var(--orange);position:sticky;top:0;z-index:10}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:1rem}
+.brand{position:relative;align-self:flex-start;margin-bottom:-1.2rem;padding:.5rem .5rem 1.2rem;
+  background:var(--cream);text-decoration:none;filter:drop-shadow(0 3px 2px rgba(0,0,0,.3))}
+.brand::after{content:"";position:absolute;left:0;right:0;bottom:-10px;height:11px;
+  background:radial-gradient(circle at 50% 0,var(--cream) 9px,transparent 9.5px) 0 0/22px 11px repeat-x}
+/* Square logo: height drives the size, so the plum bar grows taller to fit it */
+.brand img{width:var(--logo-size);height:var(--logo-size);aspect-ratio:1/1;object-fit:contain}
+.brand .ph{width:var(--logo-size);height:var(--logo-size);aspect-ratio:1/1;min-width:0;min-height:0;padding:.3rem;font-size:.7rem}
+nav{display:flex;gap:.4rem}
+nav a{padding:.5rem 1rem;border-radius:999px;text-decoration:none;font-weight:700;color:var(--cream)}
+nav a:hover{background:var(--orange);color:var(--plum)}
+nav a[aria-current="page"]{background:var(--cream);color:var(--plum)}
+.nav-toggle{display:none;font:inherit;font-weight:700;background:var(--orange);color:var(--plum);border:0;border-radius:999px;padding:.5rem 1.1rem;cursor:pointer}
+
+/* Buttons (large bold text so plum on orange meets the contrast guideline) */
+.btn{display:inline-block;background:var(--orange);color:var(--plum);font-weight:800;text-decoration:none;
+  padding:.75rem 1.5rem;border-radius:999px;border:2px solid var(--orange);cursor:pointer;font-family:inherit;font-size:1.2rem;transition:background .2s,color .2s}
+.btn:hover{background:var(--plum);border-color:var(--plum);color:var(--cream)}
+.btn-ghost{background:transparent;border:2px dashed var(--plum)}
+.btn-row{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:1.2rem}
+.link{font-weight:800}
+
+/* Placeholder boxes */
+.ph{display:grid;place-items:center;text-align:center;padding:1rem;min-height:180px;background:var(--cream-2);
+  border:2px dashed var(--plum);border-radius:12px;font-weight:700;font-size:.9rem}
+.ph span{max-width:26ch}
+
+/* ARCH FRAMES: big photos get an arched top and a stitched outline */
+.hero-photo,.teaser-photo,.about-photo{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:var(--arch);
+  outline:2px dashed var(--orange);outline-offset:8px}
+.hero-photo{min-height:260px}
+
+/* Grid areas (Module 5): each layout is described by named areas */
+/* Extra top padding (was 3.5rem) shifts "Desi Vibes" and the photo lower, clear of the taller logo tab */
+.hero{display:grid;grid-template-columns:1.1fr 1fr;grid-template-areas:"copy photo";gap:3rem;align-items:center;padding:6rem 0 3.5rem}
+.hero-copy{grid-area:copy}.hero-photo{grid-area:photo}
+.hero .tag{font-family:var(--head);font-size:1.4rem;color:var(--magenta)}
+
+.teaser{display:grid;grid-template-columns:1.2fr 1fr;grid-template-areas:"intro photo";gap:2.5rem;align-items:center}
+.teaser-intro{grid-area:intro}.teaser-photo{grid-area:photo}
+
+.about-grid{display:grid;grid-template-columns:1fr 1.4fr;grid-template-areas:"photo bio";gap:2.5rem;align-items:start}
+.about-photo{grid-area:photo}.about-bio{grid-area:bio}
+
+.contact-grid{display:grid;grid-template-columns:1.2fr 1fr;grid-template-areas:"form details";gap:2.5rem;align-items:start}
+.contact-form{grid-area:form}.contact-details{grid-area:details}
+
+/* Sections */
+.section{padding:3rem 0}
+.band{background:repeating-linear-gradient(45deg,transparent 0 14px,rgba(122,10,94,.05) 14px 16px),
+  repeating-linear-gradient(-45deg,transparent 0 14px,rgba(122,10,94,.05) 14px 16px),var(--cream-2)}
+.cta{background:var(--plum);color:var(--cream);text-align:center}
+.cta p{margin-inline:auto}
+.page-head{padding:5.5rem 0 1rem}   
+
+/* CUT PAPER: scalloped top edge and a soft shadow, like a sheet laid over the one above */
+.band,.cta,.site-footer{position:relative;--edge:var(--cream-2);filter:drop-shadow(0 -3px 2px rgba(122,10,94,.2))}
+.cta,.site-footer{--edge:var(--plum)}
+.band::before,.cta::before,.site-footer::before{content:"";position:absolute;left:0;right:0;top:-13px;height:14px;
+  background:radial-gradient(circle at 50% 100%,var(--edge) 9px,transparent 9.5px) 0 0/22px 14px repeat-x}
+
+
+
+/* Product grid: evenly spread cards across the page */
+.grid{
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  justify-content:stretch;
+  gap:2.5rem;
+}
+
+/* Art work cards: soft-edged rectangle */
+.card--rect .card-photo-btn{border-radius:12px}
+.card{display:flex;flex-direction:column;gap:1.1rem}
+
+
+/* Product cards: equal square images with attached borders */
+
+.card-photo-btn{
+  position:relative;
+  display:block;
+  width:100%;
+  aspect-ratio:1 / 1;
+  padding:0;
+  border:2px dashed var(--orange);
+  border-radius:12px;
+  background:none;
+  overflow:hidden;
+  cursor:zoom-in;
+  transition:transform .25s;
+}
+
+a.card-photo-btn{cursor:pointer}
+
+.card-photo-btn:focus-visible{
+  outline:3px solid var(--plum);
+  outline-offset:3px;
+}
+
+.card-photo-btn>*{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+
+.card-photo{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  border-radius:0;
+}
+
+.card-photo.ph{
+  width:100%;
+  height:100%;
+  min-height:0;
+  border-radius:0;
+  padding:.4rem;
+}
+
+
+.card,.card-photo-btn{min-width:0}
+.ph{overflow:hidden;overflow-wrap:anywhere}
+.card-photo.ph{min-height:0;aspect-ratio:1/1;font-size:.7rem;padding:.4rem}
+.card-photo-alt{opacity:0;transition:opacity .35s}
+.card:hover .card-photo-alt,.card-photo-btn:focus-visible .card-photo-alt{opacity:1}
+.card:hover .card-photo-btn{transform:translateY(-4px)}
+.card-body{display:flex;flex-direction:column;align-items:flex-start;gap:.3rem;flex:1}
+.card-body .btn{margin-top:auto}
+.filters{display:flex;flex-wrap:wrap;gap:.6rem;margin:1.2rem 0 2.2rem}
+.chip{font:inherit;font-weight:700;padding:.5rem 1.2rem;border-radius:999px;border:2px dashed var(--plum);background:transparent;color:var(--plum);cursor:pointer}
+.chip:hover{border-color:var(--orange);background:var(--orange)}
+.chip[aria-pressed="true"]{background:var(--plum);color:var(--cream);border:2px solid var(--plum)}
+
+/* Photo gallery (native <dialog>) */
+.lightbox{border:3px solid var(--plum);border-radius:16px;padding:1rem;background:var(--cream);color:var(--plum);
+  width:min(92vw,820px);max-height:92vh;overflow:auto}
+.lightbox::backdrop{background:rgba(122,10,94,.72)}
+.lb-close{display:block;margin:0 0 .8rem auto}
+.lb-figure{margin:0;display:grid;gap:.6rem}
+.lb-image{width:100%;max-height:68vh;object-fit:contain;border-radius:12px}
+.lb-caption{font-weight:700}
+.lb-controls{display:flex;justify-content:space-between;gap:.8rem;margin-top:.8rem}
+
+/* Form */
+form{display:grid;gap:1rem}
+label{font-weight:800;display:block;margin-bottom:.25rem}
+input,select,textarea{width:100%;font:inherit;color:var(--plum);padding:.7rem .9rem;border:2px solid var(--plum);border-radius:10px;background:#fff}
+textarea{min-height:140px;resize:vertical}
+#form-status{font-weight:700;min-height:1.6em}
+
+/* Footer */
+.site-footer{background:var(--plum);color:var(--cream);padding:2.5rem 0;margin-top:3rem}
+.site-footer a{color:var(--cream)}.site-footer a:hover{color:var(--gold)}
+.site-footer .tbf{color:var(--plum)}
+.foot{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:2rem}
+.foot-title{font-family:var(--head);font-size:1.5rem;margin:0}
+.foot-nav{flex-direction:column;gap:.2rem}.foot-nav a{padding:.1rem 0}.foot-nav a:hover{background:none}
+.foot-nav a[aria-current="page"]{background:none;color:var(--gold)}
+.wa-float{position:fixed;right:1rem;bottom:1rem;z-index:20;background:var(--orange);color:var(--plum);font-weight:800;font-size:1.1rem;
+  padding:.7rem 1.2rem;border-radius:999px;text-decoration:none;box-shadow:0 3px 0 var(--plum);border:2px solid var(--plum)}
+.wa-float:hover{background:var(--plum);color:var(--cream)}
+
+
+/* Media queries (phone and tablet): the grid areas restack */
+@media (max-width:860px){
+  .hero{grid-template-columns:1fr;grid-template-areas:"copy" "photo";gap:2rem;padding:4.5rem 0 2rem}
+  .teaser{grid-template-columns:1fr;grid-template-areas:"intro" "photo"}
+  .about-grid{grid-template-columns:1fr;grid-template-areas:"photo" "bio"}
+  .contact-grid{grid-template-columns:1fr;grid-template-areas:"form" "details"}
+}
+@media (max-width:760px){
+  .nav-toggle{display:block}
+  nav#nav{display:none;position:absolute;left:0;right:0;top:100%;background:var(--cream);flex-direction:column;
+    padding:.8rem 4%;border-bottom:3px dashed var(--plum)}
+  nav#nav.open{display:flex}
+  nav#nav a{color:var(--plum)}
+  nav#nav a[aria-current="page"]{background:var(--plum);color:var(--cream)}
+  .brand{padding:.4rem .4rem 1rem;margin-bottom:-1rem}
+  .brand img,.brand .ph{width:var(--logo-size-sm);height:var(--logo-size-sm)}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+
+
+/* Product grid responsive layout */
+@media (max-width:860px){
+  .grid{
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:2rem;
+  }
+}
+
+@media (max-width:480px){
+  .grid{
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:1.5rem 1rem;
+  }
+}
+
+.stitch-line{
+  border:0;
+  border-top:3px dashed var(--plum);
+  margin:2rem 0;
+  width:100%;
+}
+/* Hero photo: height follows the text block, bottom lines up with the buttons, curved top sits a little higher */
+.hero-photo{
+  aspect-ratio:auto;
+  align-self:stretch;
+  height:0;
+  min-height:100%;
+  margin-top:-3rem;   
+}
+
+/* Phones and tablets: photo goes back to its normal shape under the text */
+@media (max-width:860px){
+  .hero-photo{
+    aspect-ratio:4/3;
+    align-self:auto;
+    height:auto;
+    min-height:260px;
+    margin-top:0;
+  }
+}
+/* Owner photo: height follows the bio text, so the photo ends where the text ends */
+.about-photo{
+  aspect-ratio:auto;
+  align-self:stretch;
+  height:0;
+  min-height:100%;
+  object-position:center top;   
+}
+
+/* photo goes back to its normal shape above the bio */
+@media (max-width:860px){
+  .about-photo{
+    aspect-ratio:4/3;
+    align-self:auto;
+    height:auto;
+    min-height:260px;
+  }
+}
